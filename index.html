@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S DOLLAR ($SDOLLR) — Official site</title>
+  <meta name="description" content="S DOLLAR ($SDOLLR) is a community token on Solana. Mint and freeze authority are revoked. Official contract, links and safety notes.">
+  <meta name="theme-color" content="#091426">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #091426;
+      --navy-2: #0e1c33;
+      --navy-3: #13243f;
+      --gold: #d4af3e;
+      --gold-light: #e8d28c;
+      --gold-soft: #c9a85a;
+      --line: #b89a4e;
+      --ivory: #ece4ce;
+      --muted: #98a4b6;
+      --green: #1f8a4c;
+      --danger-soft: #c9b48a;
+      --radius: 16px;
+      --max: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--ivory);
+      font-family: Outfit, system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+    a { color: var(--gold-light); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #fff4d0; }
+    img { max-width: 100%; height: auto; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 12px;
+      z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9, 20, 38, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184, 154, 78, 0.35);
+    }
+    .bar {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: Cinzel, serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    .brand-name span {
+      display: block;
+      font-family: Outfit, sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px 16px;
+    }
+    nav a {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    main { max-width: var(--max); margin: 0 auto; padding: 0 20px 64px; }
+
+    .hero {
+      text-align: center;
+      padding: 56px 0 36px;
+    }
+    .hero-logo {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 22px;
+      display: block;
+      filter: drop-shadow(0 0 22px rgba(31, 138, 76, 0.18));
+    }
+    .eyebrow {
+      font-family: Cinzel, serif;
+      color: var(--gold);
+      letter-spacing: 0.28em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: Cinzel, serif;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .ticker {
+      display: inline-block;
+      margin: 0 0 22px;
+      padding: 4px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--gold-light);
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+    }
+    .lead {
+      max-width: 38rem;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 1.12rem;
+    }
+
+    .ca-box {
+      background: var(--navy-2);
+      border: 1px solid rgba(184, 154, 78, 0.45);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .ca-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin: 0 0 8px;
+    }
+    .ca-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .ca {
+      flex: 1;
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--navy);
+      border: 1px solid rgba(184, 154, 78, 0.25);
+      border-radius: 10px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.7rem, 2.4vw, 0.88rem);
+      word-break: break-all;
+      line-height: 1.45;
+      color: var(--ivory);
+    }
+    button.copy {
+      flex-shrink: 0;
+      min-width: 92px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      border-radius: 10px;
+      font-family: Outfit, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 0 16px;
+    }
+    button.copy:hover, button.copy:focus-visible {
+      background: rgba(212, 175, 62, 0.12);
+      outline: none;
+    }
+    button.copy.copied {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .ca-note {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .ca-note a { color: var(--gold-light); }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0 8px;
+    }
+    .fact {
+      background: var(--navy-2);
+      border: 1px solid rgba(184, 154, 78, 0.28);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+    .fact h2 {
+      font-family: Cinzel, serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+      color: var(--gold-light);
+    }
+    .fact p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    section {
+      padding: 36px 0 8px;
+      border-top: 1px solid rgba(184, 154, 78, 0.22);
+      margin-top: 36px;
+    }
+    h2.sec {
+      font-family: Cinzel, serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      font-size: 1.25rem;
+      margin: 0 0 16px;
+      color: var(--gold);
+    }
+    .prose p { color: #d7deea; max-width: 42rem; }
+    .prose p + p { margin-top: 0.9rem; }
+
+    .links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .links a {
+      display: block;
+      background: var(--navy-2);
+      border: 1px solid rgba(184, 154, 78, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    .links a:hover {
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .links strong {
+      display: block;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .links span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .safety {
+      background: var(--navy-2);
+      border: 1px solid rgba(184, 154, 78, 0.4);
+      border-radius: var(--radius);
+      padding: 22px 22px 8px;
+    }
+    .safety ul {
+      margin: 0 0 16px;
+      padding-left: 1.15rem;
+      color: #d7deea;
+    }
+    .safety li { margin: 0 0 8px; }
+
+    .email-box {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.95rem;
+      background: var(--navy);
+      border: 1px solid rgba(184, 154, 78, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: inline-block;
+      word-break: break-all;
+    }
+
+    footer {
+      border-top: 1px solid rgba(184, 154, 78, 0.35);
+      margin-top: 48px;
+      padding: 28px 20px 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer p { margin: 0 0 8px; }
+    footer strong { color: var(--gold-soft); font-weight: 500; }
+
+
+    /* ---------- v2: mascot images ---------- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-text { display: contents; }
+    .hero-copy { order: 1; }
+    .hero-art { order: 2; }
+    .hero-rest { order: 3; }
+    .hero-art {
+      position: relative;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 300px;
+    }
+    .hero-art { overflow: visible; }
+    .hero { overflow-x: clip; }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 120%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(31, 138, 76, 0.30) 0%, rgba(212, 175, 62, 0.10) 38%, rgba(9, 20, 38, 0) 68%);
+      pointer-events: none;
+    }
+    .hero-art img {
+      position: relative;
+      height: clamp(300px, 86vw, 440px);
+      width: auto;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
+    }
+    .hero .lead { margin-top: 18px; }
+
+    .gallery {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .gallery figure {
+      margin: 0;
+      background: linear-gradient(180deg, var(--navy-3) 0%, var(--navy-2) 100%);
+      border: 1px solid rgba(184, 154, 78, 0.28);
+      border-radius: 14px;
+      padding: 12px 6px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .gallery .pic {
+      height: 150px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .gallery img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .gallery figcaption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      font-family: Cinzel, serif;
+    }
+    .mascot-note {
+      color: var(--muted);
+      margin: 0;
+      max-width: 42rem;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .split figure, .banner {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(184, 154, 78, 0.35);
+      background: var(--navy-2);
+    }
+    .split img, .banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .split .tall {
+      max-width: 320px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .banner { margin-bottom: 18px; }
+    .banner img { aspect-ratio: 1000 / 717; object-fit: cover; }
+    @media (min-width: 721px) {
+      .banner img { aspect-ratio: 21 / 9; object-position: center 6%; }
+    }
+
+    @media (min-width: 721px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        column-gap: 36px;
+        text-align: left;
+      }
+      .hero-text { display: block; }
+      .hero-grid .hero-text { grid-column: 1; grid-row: 1; }
+      .hero-grid .hero-art { grid-column: 2; grid-row: 1; max-width: 420px; }
+      .hero-grid .hero-art img { height: 520px; }
+      .hero { text-align: left; }
+      .hero .lead { margin-left: 0; }
+      .hero .ca-box { margin-left: 0; }
+      .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .gallery .pic { height: 260px; }
+      .gallery figcaption { font-size: 0.95rem; }
+      .split { grid-template-columns: 1.25fr 0.75fr; gap: 36px; }
+      .split.img-left { grid-template-columns: 0.75fr 1.25fr; }
+      .split .tall { max-width: 360px; }
+    }
+    @media (max-width: 400px) {
+      .gallery { gap: 8px; }
+      .gallery .pic { height: 128px; }
+      .gallery figcaption { font-size: 0.74rem; }
+    }
+
+
+    .moments {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .moments figure {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(184, 154, 78, 0.35);
+      background: var(--navy-2);
+    }
+    .moments img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (min-width: 721px) {
+      .moments { grid-template-columns: 1.45fr 0.75fr; gap: 16px; align-items: stretch; }
+      .moments .wide img, .moments .tallish img { aspect-ratio: auto; height: 420px; object-fit: cover; }
+    }
+    @media (max-width: 720px) {
+      .moments .wide img { aspect-ratio: 1000 / 717; }
+      .moments .tallish img { aspect-ratio: 4 / 5; object-position: center 62%; }
+    }
+
+    @media (max-width: 720px) {
+      .facts { grid-template-columns: 1fr; }
+      .links { grid-template-columns: 1fr; }
+      .ca-row { flex-direction: column; }
+      button.copy { min-height: 48px; }
+      .ca {
+        font-size: 0.78rem;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+        overflow-x: visible;
+      }
+      .hero { padding-top: 36px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#top">
+        <img src="logo.png" width="44" height="44" alt="S DOLLAR logo">
+        <div class="brand-name">S DOLLAR<span>$SDOLLR</span></div>
+      </a>
+      <nav aria-label="Page">
+        <a href="#token">Token</a>
+        <a href="#mascot">Mascot</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+        <a href="#safety">Safety</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top" style="border-top: 0; margin-top: 0; padding-top: 40px;">
+      <div class="hero-grid">
+        <div class="hero-text">
+        <div class="hero-copy">
+          <p class="eyebrow">OFFICIAL SITE</p>
+          <h1>S DOLLAR</h1>
+          <div class="ticker">$SDOLLR</div>
+        </div>
+        <div class="hero-rest">
+          <p class="lead">A community token on the Solana blockchain. Built slowly and in the open, without promises of profit.</p>
+
+          <div class="ca-box" id="token">
+            <p class="ca-label">Contract address (Solana)</p>
+            <div class="ca-row">
+              <p class="ca" id="contract">2yG6nLYq4dnProezBLbS3pC1gJBC87MH<wbr>QHRBadeKtDUo</p>
+              <button class="copy" type="button" id="copy-btn" aria-describedby="copy-status">Copy</button>
+            </div>
+            <p class="ca-note" id="copy-status">Always check this address before sending or swapping. View the token on <a href="https://solscan.io/token/2yG6nLYq4dnProezBLbS3pC1gJBC87MHQHRBadeKtDUo">Solscan</a>.</p>
+          </div>
+        </div>
+        </div>
+        <figure class="hero-art">
+          <img src="m2.webp" width="336" height="917" alt="The S DOLLAR mascot: a green coin with an embossed dollar sign, a gold crown with a blue gem, blue overalls and brown boots" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+
+      <div class="facts">
+        <article class="fact">
+          <h2>Mint authority</h2>
+          <p>Revoked on-chain. No further tokens can be minted. Total supply is fixed at 1,000,000,000 $SDOLLR.</p>
+        </article>
+        <article class="fact">
+          <h2>Freeze authority</h2>
+          <p>Revoked on-chain. Token accounts cannot be frozen by the project.</p>
+        </article>
+        <article class="fact">
+          <h2>Name on trackers</h2>
+          <p>Some apps still show the earlier name, The Last Meme (LMEME). It is the same contract.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mascot">
+      <h2 class="sec">Meet the mascot</h2>
+      <p class="mascot-note">The S DOLLAR mascot is a green coin with an embossed dollar sign and a gold crown with a blue gem. Here he is in a few poses and outfits.</p>
+      <ul class="gallery">
+        <li><figure><div class="pic"><img src="m1.webp" width="337" height="922" loading="lazy" decoding="async" alt="S DOLLAR mascot standing, facing forward, in blue overalls"></div><figcaption>Standing</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m2.webp" width="336" height="917" loading="lazy" decoding="async" alt="S DOLLAR mascot standing in a three-quarter view"></div><figcaption>Side view</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m3.webp" width="665" height="995" loading="lazy" decoding="async" alt="Close-up portrait of the S DOLLAR mascot, green coin face with a dollar sign and a gold crown"></div><figcaption>Portrait</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m4.webp" width="391" height="901" loading="lazy" decoding="async" alt="S DOLLAR mascot sitting on a small wooden stool"></div><figcaption>Sitting</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m5.webp" width="332" height="918" loading="lazy" decoding="async" alt="S DOLLAR mascot standing with a hand on his chin, thinking"></div><figcaption>Thinking</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m6.webp" width="368" height="903" loading="lazy" decoding="async" alt="S DOLLAR mascot giving a thumbs up"></div><figcaption>Thumbs up</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m7.webp" width="358" height="902" loading="lazy" decoding="async" alt="S DOLLAR mascot dressed as a builder with a brown work outfit and tool belt"></div><figcaption>Builder</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m8.webp" width="356" height="870" loading="lazy" decoding="async" alt="S DOLLAR mascot dressed as an explorer in a light space suit"></div><figcaption>Explorer</figcaption></figure></li>
+        <li><figure><div class="pic"><img src="m9.webp" width="332" height="864" loading="lazy" decoding="async" alt="S DOLLAR mascot dressed as a night guard in a dark uniform, holding a flashlight"></div><figcaption>Night guard</figcaption></figure></li>
+              </ul>
+    </section>
+
+    <section id="about">
+      <h2 class="sec">The idea</h2>
+      <div class="split">
+        <div class="prose">
+          <p>S DOLLAR began with a reading of the Bitcoin whitepaper and a simple thought: value should be shared within a community, not kept by a few.</p>
+          <p>The logo is the dollar sign, with the two lines taken from the Bitcoin symbol. It brings together money that is already familiar and the idea of money that can be held in common.</p>
+          <p>This is a small project. There is no roadmap of promised results, and nothing here is an offer of profit. The work is to keep the facts clear, the official channels honest, and the community careful.</p>
+        </div>
+        <figure class="tall">
+          <img src="s4.webp" width="720" height="1280" loading="lazy" decoding="async" alt="The S DOLLAR mascot reading a sheet of paper at a desk in a library at night, lit by a candle">
+        </figure>
+      </div>
+    </section>
+
+    <section id="markets">
+      <h2 class="sec">Chart and swap</h2>
+      <ul class="links">
+        <li>
+          <a href="https://www.geckoterminal.com/solana/pools/DymyrqaCkN1gjhdewx47hKw9jQFpJff7b3PyfYgwGuP5">
+            <strong>GeckoTerminal</strong>
+            <span>Pool chart (Raydium)</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://is.gd/UsNT8M">
+            <strong>Raydium</strong>
+            <span>Swap SOL for $SDOLLR</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://solscan.io/token/2yG6nLYq4dnProezBLbS3pC1gJBC87MHQHRBadeKtDUo">
+            <strong>Solscan</strong>
+            <span>On-chain token page</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.coincatapult.com/coin/s-dollar-sdollr-2yg6nl">
+            <strong>CoinCatapult</strong>
+            <span>Public listing page</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="community">
+      <h2 class="sec">Official channels</h2>
+      <figure class="banner">
+        <img src="s3.webp" width="1000" height="717" loading="lazy" decoding="async" alt="The S DOLLAR mascot kneeling in a garden at sunset, watering a young plant">
+      </figure>
+      <p class="prose" style="margin-top:0;">Use only these links. If a profile, group or message is not listed here, treat it as unofficial.</p>
+      <ul class="links">
+        <li>
+          <a href="https://x.com/SDOLLR_Sol">
+            <strong>X</strong>
+            <span>@SDOLLR_Sol</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://t.me/sdollr_sol">
+            <strong>Telegram</strong>
+            <span>t.me/sdollr_sol</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://discord.gg/S36QVkbGhU">
+            <strong>Discord</strong>
+            <span>S DOLLAR Official</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SDOLLR_Sol">
+            <strong>YouTube</strong>
+            <span>@SDOLLR_Sol</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@sdollr_crypto">
+            <strong>TikTok</strong>
+            <span>@sdollr_crypto</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/profile.php?id=100067212804306">
+            <strong>Facebook</strong>
+            <span>Official profile</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="safety">
+      <h2 class="sec">Safety</h2>
+      <div class="split">
+      <div class="safety">
+        <ul>
+          <li>The team never sends the first direct message, and never asks for a seed phrase, a private key, a payment for “verification”, or a wallet connection.</li>
+          <li>Do not connect your wallet to a site that only looks like Jupiter, Raydium, Solscan or this page. Come back to this site, or type the official address yourself.</li>
+          <li>Nobody can promise a price, a listing, or a return. If someone does, they are not speaking for S DOLLAR.</li>
+          <li>Only use funds you can afford to lose.</li>
+        </ul>
+      </div>
+        <figure>
+          <img src="s2.webp" width="1000" height="717" loading="lazy" decoding="async" alt="The S DOLLAR mascot standing on the balcony of a lighthouse at dusk, with the lamp lit behind him">
+        </figure>
+      </div>
+    </section>
+
+    <section id="moments">
+      <h2 class="sec">Mascot moments</h2>
+      <div class="moments">
+        <figure class="wide">
+          <img src="s1.webp" width="1000" height="717" loading="lazy" decoding="async" alt="The S DOLLAR mascot at the wheel of a small sailboat at sea in the evening light">
+        </figure>
+        <figure class="tallish">
+          <img src="s5.webp" width="720" height="1280" loading="lazy" decoding="async" alt="The S DOLLAR mascot standing on a stone harbour wall at night, with lit houses across the water">
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="sec">Contact</h2>
+      <p>For official project email, write to:</p>
+      <p><a class="email-box" id="project-email" href="mailto:sdollr@proton.me">sdollr@proton.me</a></p>
+      
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Not financial advice. DYOR.</strong></p>
+    <p>S DOLLAR ($SDOLLR) is a community token. Nothing on this page is financial, investment or trading advice, or a promise of profit.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var CA = "2yG6nLYq4dnProezBLbS3pC1gJBC87MHQHRBadeKtDUo";
+      var btn = document.getElementById("copy-btn");
+      var status = document.getElementById("copy-status");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var done = function () {
+          btn.classList.add("copied");
+          btn.textContent = "Copied";
+          if (status) status.textContent = "Contract address copied. Always check it before sending or swapping.";
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            btn.textContent = "Copy";
+            if (status) {
+              status.innerHTML = 'Always check this address before sending or swapping. View the token on <a href="https://solscan.io/token/2yG6nLYq4dnProezBLbS3pC1gJBC87MHQHRBadeKtDUo">Solscan</a>.';
+            }
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CA).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = CA;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
