@@ -372,6 +372,13 @@
       filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
     }
     .hero .lead { margin-top: 18px; }
+    /* mascot (v7): gold glow, calmer size */
+    .mascot-art { min-height: 0; max-width: 300px; }
+    .mascot-art::before {
+      background: radial-gradient(circle, rgba(212, 175, 62, 0.28) 0%, rgba(212, 175, 62, 0.08) 40%, rgba(9, 20, 38, 0) 68%);
+      top: 22%;
+    }
+    .mascot-art img { height: clamp(320px, 88vw, 420px); }
 
     .gallery {
       list-style: none;
@@ -460,6 +467,7 @@
       .hero-grid .hero-text { grid-column: 1; grid-row: 1; }
       .hero-grid .hero-art { grid-column: 2; grid-row: 1; max-width: 420px; }
       .hero-grid .hero-art img { height: 520px; }
+      .hero-grid .mascot-art { max-width: 360px; }
       .hero { text-align: left; }
       .hero .lead { margin-left: 0; }
       .hero .ca-box { margin-left: 0; }
@@ -555,6 +563,9 @@
             <p class="ca-note" id="copy-status">Always check this address before sending or swapping. View the token on <a href="https://solscan.io/token/2yG6nLYq4dnProezBLbS3pC1gJBC87MHQHRBadeKtDUo">Solscan</a>.</p>
           </div>
         </div>
+        </div>
+        <div class="hero-art mascot-art">
+          <img src="mascot_web.webp" width="489" height="900" decoding="async" alt="S DOLLAR mascot – the golden coin king">
         </div>
       </div>
 
